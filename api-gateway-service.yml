@@ -23,7 +23,7 @@ spring:
             - id: merchant-service
               uri: ${MERCHANT_SERVICE_URI:lb://merchant-service}
               predicates:
-                - Path=/v1/auth/**, /v1/merchants/**
+                - Path=/v1/auth/**, /v1/merchants/**, /v1/admin/merchants/**
 
             - id: payment-service
               uri: ${PAYMENT_SERVICE_URI:lb://payment-service}
@@ -38,7 +38,7 @@ spring:
             - id: operations-service
               uri: ${OPERATIONS_SERVICE_URI:lb://operations-service}
               predicates:
-                - Path=/webhook/**
+                - Path=/webhook/**, /v1/settlements/**, /v1/admin/settlements/**, /v1/admin/webhooks/**
 jwt:
   secret-key: asfd9asfdaoijfalkjl23u4oi5jlkjf98790890890ugojvakglsdfjn8yuh
 
