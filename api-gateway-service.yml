@@ -6,6 +6,7 @@ app:
     trust-inbound-headers: false
     public-routes:
       - "/v1/auth/**"
+      - "/v1/admin/auth/**"
       - "/webhook/**"
       - "/actuator/**"
   rate-limit:
@@ -23,7 +24,7 @@ spring:
             - id: merchant-service
               uri: ${MERCHANT_SERVICE_URI:lb://merchant-service}
               predicates:
-                - Path=/v1/auth/**, /v1/merchants/**, /v1/admin/merchants/**
+                - Path=/v1/auth/**, /v1/merchants/**, /v1/admin/auth/**, /v1/admin/merchants/**
 
             - id: payment-service
               uri: ${PAYMENT_SERVICE_URI:lb://payment-service}
